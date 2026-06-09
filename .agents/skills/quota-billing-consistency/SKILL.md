@@ -1,30 +1,30 @@
 ---
 name: quota-billing-consistency
-description: Use when implementing quota package activity, Redis Lua quota deduction, tenant quota, billing order state machine, real payment integration, payment timeout cancellation, quota rollback, and eventual consistency reconciliation.
+description: 实现额度套餐活动、Redis Lua 额度扣减、租户额度、套餐订单状态机、真实支付接入、支付超时取消、额度回滚和最终一致性校准时使用。
 ---
 
-# Quota Billing Consistency Skill
+# 额度计费一致性 Skill
 
-## Goal
+## 目标
 
-Implement high-concurrency quota deduction and SaaS billing consistency for AI Agent usage.
+为 AI Agent 使用场景实现高并发额度扣减和 SaaS 计费一致性。
 
-## Business Mapping
+## 业务映射
 
-In this project:
+在本项目中：
 
-- seckill activity = limited AI quota package activity
-- stock = quota package stock
-- order = tenant quota package purchase order
-- payment = enterprise SaaS payment
-- stock rollback = quota package stock rollback
-- order timeout = unpaid billing order timeout cancellation
-- inventory consistency = Redis activity stock and PostgreSQL package stock consistency
-- order status push = billing order WebSocket status push
+- 秒杀活动 = 限时 AI 额度套餐活动
+- 库存 = 额度套餐库存
+- 订单 = 租户额度套餐购买订单
+- 支付 = 企业 SaaS 支付
+- 库存回滚 = 额度套餐库存回滚或额度回滚
+- 订单超时 = 未支付套餐订单超时取消
+- 库存一致性 = Redis 活动库存与 PostgreSQL 套餐库存一致性
+- 订单状态推送 = 套餐订单 WebSocket 状态推送
 
-## Core Tables
+## 核心数据表
 
-Recommended tables:
+推荐数据表：
 
 - tenant_package
 - tenant_quota
@@ -36,34 +36,36 @@ Recommended tables:
 - payment_callback_log
 - quota_reconciliation_log
 
-## Redis Key Design
+## Redis Key 设计
 
-Use keys:
+使用：
 
+```txt
 quota:tenant:{tenantId}:remaining
 quota:tenant:{tenantId}:used
 quota:agent:{agentId}:daily_limit
 quota:activity:{activityId}:stock
 quota:deduct:record:{requestId}
 quota:order:{orderId}:lock
+```
 
-## Redis Lua Deduction Rules
+## Redis Lua 扣减规则
 
-Lua script must:
+Lua 脚本必须：
 
-1. check idempotency by requestId
-2. check tenant quota remaining
-3. check agent daily limit
-4. deduct tenant quota
-5. increment used quota
-6. write deduction marker
-7. return structured result code
+1. 通过 requestId 检查幂等
+2. 检查租户剩余额度
+3. 检查 Agent 单日限制
+4. 扣减租户额度
+5. 增加已用额度
+6. 写入扣减标记
+7. 返回结构化结果码
 
-Never split check and deduction into multiple Redis commands.
+禁止把检查和扣减拆成多个 Redis 命令。
 
-## Billing Order State Machine
+## 套餐订单状态机
 
-Allowed states:
+允许状态：
 
 - CREATED
 - PENDING_PAY
@@ -75,18 +77,18 @@ Allowed states:
 - REFUNDING
 - REFUNDED
 
-Rules:
+规则：
 
-1. Only valid transitions are allowed.
-2. Every transition writes billing_order_state_log.
-3. Payment callbacks must be idempotent.
-4. Timeout cancellation must not cancel paid orders.
-5. Provision failure must emit rollback event.
-6. Order status changes must emit WebSocket events.
+1. 只允许合法状态流转。
+2. 每次流转写入 billing_order_state_log。
+3. 支付回调必须幂等。
+4. 超时取消不能取消已支付订单。
+5. 开通失败必须发出回滚事件。
+6. 订单状态变化必须发送 WebSocket 事件。
 
-## MQ Events
+## MQ 事件
 
-Use events:
+使用事件：
 
 - billing.order.created
 - billing.order.paid
@@ -98,36 +100,36 @@ Use events:
 - quota.rollback
 - quota.reconcile
 
-## Consistency Strategy
+## 一致性策略
 
-1. Redis handles hot quota deduction.
-2. PostgreSQL is final source of truth.
-3. MQ persists quota ledger asynchronously.
-4. BullMQ runs reconciliation jobs.
-5. Failed MQ messages go to DLQ.
-6. Admin can manually requeue DLQ messages.
-7. Every consumer is idempotent.
+1. Redis 处理热点额度扣减。
+2. PostgreSQL 是最终事实源。
+3. MQ 异步持久化额度流水。
+4. BullMQ 执行校准任务。
+5. 失败 MQ 消息进入 DLQ。
+6. 管理员可以手动重投 DLQ 消息。
+7. 每个消费者必须幂等。
 
-## Testing Requirements
+## 测试要求
 
-Add tests for:
+添加测试：
 
-1. concurrent quota deduction
-2. duplicate requestId
-3. insufficient quota
-4. payment callback idempotency
-5. timeout cancellation race condition
-6. provision failure rollback
-7. reconciliation mismatch
+1. 并发扣减额度
+2. 重复 requestId
+3. 额度不足
+4. 支付回调幂等
+5. 超时取消竞态
+6. 开通失败回滚
+7. 校准不一致场景
 
-## Codex Output Requirement
+## Codex 输出要求
 
-After implementation, report:
+实现后必须汇报：
 
-1. Consistency flow
+1. 一致性流程
 2. Redis keys
-3. Lua script behavior
-4. MQ events
-5. State machine
-6. Tests
-7. Interview explanation
+3. Lua 脚本行为
+4. MQ 事件
+5. 状态机
+6. 测试
+7. 面试讲法

@@ -1,15 +1,15 @@
 ---
 name: react-enterprise-admin
-description: Use when implementing React + TypeScript + Vite admin features including routing, RBAC rendering, Axios wrapper, tables, forms, ECharts, WebSocket notification, and enterprise frontend structure.
+description: 实现 React + TypeScript + Vite 企业后台功能时使用，包括路由、RBAC 权限渲染、Axios 封装、表格表单、ECharts、WebSocket 通知和前端工程化结构。
 ---
 
-# React Enterprise Admin Skill
+# React 企业后台 Skill
 
-## Goal
+## 目标
 
-Build enterprise-grade React admin pages for the AI Agent governance and quota billing platform.
+构建面向 AI Agent 治理与调用额度计费平台的企业级 React 管理后台。
 
-## Frontend Stack
+## 前端技术栈
 
 - React
 - TypeScript
@@ -20,10 +20,11 @@ Build enterprise-grade React admin pages for the AI Agent governance and quota b
 - ECharts
 - WebSocket
 
-## Feature Structure
+## 功能目录结构
 
-Each feature must follow:
+每个功能模块必须遵循：
 
+```txt
 src/features/{feature}
 ├── api
 ├── components
@@ -32,107 +33,108 @@ src/features/{feature}
 ├── store
 ├── types
 └── utils
+```
 
-## Required Frontend Infrastructure
+## 必备前端基础设施
 
-Implement or reuse:
+实现或复用：
 
-1. Vite environment variables
-2. path alias
-3. axios request wrapper
-4. access token injection
-5. refresh token auto renewal
-6. request retry
-7. duplicate submit prevention
-8. unified error code handling
-9. route guard
-10. permission guard
-11. dynamic menu rendering
-12. button permission rendering
-13. WebSocket client
-14. notification center
+1. Vite 环境变量
+2. 路径别名
+3. Axios 请求封装
+4. access token 自动注入
+5. refresh token 自动续期
+6. 请求重试
+7. 防重复提交
+8. 错误码统一处理
+9. 路由守卫
+10. 权限守卫
+11. 动态菜单渲染
+12. 按钮权限渲染
+13. WebSocket 客户端
+14. 消息通知中心
 
-## Page Requirements
+## 页面要求
 
-For management pages, include:
+管理类页面必须包含：
 
-1. search form
-2. table
-3. pagination
-4. filters
-5. create modal
-6. edit modal
-7. delete confirmation
-8. detail drawer or detail page
-9. loading state
-10. error state
-11. empty state
+1. 搜索表单
+2. 表格
+3. 分页
+4. 筛选
+5. 新增弹窗
+6. 编辑弹窗
+7. 删除确认
+8. 详情抽屉或详情页
+9. loading 状态
+10. error 状态
+11. empty 状态
 
-## Important Pages
+## 重点页面
 
-Implement according to task scope:
+根据任务范围实现：
 
 1. Dashboard
-2. Agent management
-3. Agent task list
-4. Agent trace detail
-5. Tool call audit
-6. Risk events
-7. Approval center
-8. Quota package activity
-9. Billing order
-10. Quota ledger
-11. Security ticket
-12. Chat collaboration
-13. Edge node management
-14. Device fingerprint
-15. IP risk control
-16. Blacklist and graylist
-17. Dead letter messages
-18. System monitor
-19. RBAC management
+2. Agent 管理
+3. Agent 任务列表
+4. Agent Trace 详情
+5. Tool Call 审计
+6. 风险事件
+7. 审批中心
+8. 额度套餐活动
+9. 套餐订单
+10. 额度流水
+11. 安全工单
+12. 聊天协同
+13. 边缘节点管理
+14. 设备指纹
+15. IP 风控
+16. 黑名单和灰名单
+17. 死信消息
+18. 系统监控
+19. RBAC 管理
 
-## TypeScript Rules
+## TypeScript 规则
 
-1. Define API request and response types.
-2. Use generics in request wrapper.
-3. Avoid any unless unavoidable.
-4. Keep business types in feature/types.
-5. Shared types should be moved to packages/shared-types when reused.
+1. 定义 API 请求类型和响应类型。
+2. 请求封装必须使用泛型。
+3. 除非无法避免，不要使用 any。
+4. 业务类型放在 feature/types 中。
+5. 多模块复用类型应迁移到 packages/shared-types。
 
-## WebSocket Rules
+## WebSocket 规则
 
-Use WebSocket for:
+WebSocket 用于：
 
-1. Agent task status
-2. Billing order status
-3. Approval message
-4. Security risk notification
-5. MQ dead letter alert
-6. Edge node online/offline alert
+1. Agent 任务状态
+2. 套餐订单状态
+3. 审批消息
+4. 安全风险通知
+5. MQ 死信告警
+6. 边缘节点上线 / 下线告警
 
 ## ECharts Dashboard
 
-Dashboard should include:
+Dashboard 应包含：
 
-1. Agent call count
-2. Token consumption
-3. Task success rate
-4. Risk event trend
-5. Quota remaining trend
-6. Billing conversion
-7. Dead letter count
-8. Edge node online rate
-9. API latency
-10. MQ backlog
+1. Agent 调用次数
+2. Token 消耗量
+3. 任务成功率
+4. 风险事件趋势
+5. 剩余额度趋势
+6. 订单转化率
+7. 死信消息数量
+8. 边缘节点在线率
+9. API 延迟
+10. MQ 堆积
 
-## Codex Output Requirement
+## Codex 输出要求
 
-After implementation, report:
+实现后必须汇报：
 
-1. Changed files
-2. Page route
-3. Components created
-4. API types
-5. How to test
-6. Interview explanation
+1. 修改文件
+2. 页面路由
+3. 新增组件
+4. API 类型
+5. 测试方式
+6. 面试讲法

@@ -1,0 +1,21 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "noEmit": false,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "types": ["node"],
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "@enterprise/shared-types": ["../../packages/shared-types/src"],
+      "@enterprise/trace-schema": ["../../packages/trace-schema/src"]
+    }
+  },
+  "include": ["src"],
+  "exclude": ["src/**/tests/**/*.ts"]
+}

@@ -1,0 +1,12 @@
+{
+  "src": [
+    "pages/HomePage",
+    "pages/ApprovalListPage",
+    "pages/ApprovalDetailPage",
+    "pages/TicketHandlePage",
+    "pages/RiskEventDetailPage",
+    "pages/ScanBindDevicePage",
+    "pages/ImageUploadPage",
+    "pages/OfflineDraftPage"
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "uid": "enterprise-agent-observability",
+  "title": "Enterprise Agent Observability",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "API QPS",
+      "gridPos": { "x": 0, "y": 0, "w": 8, "h": 6 },
+      "targets": [
+        { "expr": "sum(rate(agent_governance_http_requests_total[1m]))", "legendFormat": "qps" }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "API p95 Latency",
+      "gridPos": { "x": 8, "y": 0, "w": 8, "h": 6 },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(agent_governance_http_request_duration_seconds_bucket[5m])) by (le))",
+          "legendFormat": "p95"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "API Error Rate",
+      "gridPos": { "x": 16, "y": 0, "w": 8, "h": 6 },
+      "targets": [
+        {
+          "expr": "sum(rate(agent_governance_http_request_errors_total[5m])) / clamp_min(sum(rate(agent_governance_http_requests_total[5m])), 1)",
+          "legendFormat": "error_rate"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Agent Task Transitions",
+      "gridPos": { "x": 0, "y": 6, "w": 8, "h": 6 },
+      "targets": [
+        {
+          "expr": "sum(rate(agent_governance_agent_task_transitions_total[5m])) by (status)",
+          "legendFormat": "{{status}}"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Quota Deduction Failure Rate",
+      "gridPos": { "x": 8, "y": 6, "w": 8, "h": 6 },
+      "targets": [
+        {
+          "expr": "sum(rate(agent_governance_quota_deduction_total{code!=\"SUCCESS\"}[5m])) / clamp_min(sum(rate(agent_governance_quota_deduction_total[5m])), 1)",
+          "legendFormat": "failure_rate"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "RabbitMQ Queue Depth Placeholder",
+      "gridPos": { "x": 16, "y": 6, "w": 8, "h": 6 },
+      "targets": [
+        {
+          "expr": "agent_governance_rabbitmq_queue_depth",
+          "legendFormat": "{{queue}}"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "stat",
+      "title": "Edge Nodes Online",
+      "gridPos": { "x": 0, "y": 12, "w": 8, "h": 6 },
+      "targets": [
+        {
+          "expr": "sum(agent_governance_edge_nodes_online)",
+          "legendFormat": "online"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "Risk Events",
+      "gridPos": { "x": 8, "y": 12, "w": 8, "h": 6 },
+      "targets": [
+        {
+          "expr": "sum(rate(agent_governance_risk_events_total[5m])) by (source, riskLevel)",
+          "legendFormat": "{{source}} {{riskLevel}}"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "type": "timeseries",
+      "title": "Quota Deducted Amount",
+      "gridPos": { "x": 16, "y": 12, "w": 8, "h": 6 },
+      "targets": [
+        {
+          "expr": "sum(rate(agent_governance_quota_deduction_amount_total[5m])) by (tenantId)",
+          "legendFormat": "{{tenantId}}"
+        }
+      ]
+    }
+  ]
+}

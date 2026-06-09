@@ -1,51 +1,51 @@
 ---
 name: mobile-offline-approval
-description: Use when implementing Android Kotlin or HarmonyOS ArkTS mobile approval, offline draft, WorkManager retry, Room local queue, DataStore token, device binding, scan, camera, location, NFC, Bluetooth, and weak network handling.
+description: 实现 Android Kotlin 或 HarmonyOS ArkTS 移动审批、离线草稿、WorkManager 重试、Room 本地队列、DataStore token、设备绑定、扫码、相机、定位、NFC、蓝牙和弱网处理时使用。
 ---
 
-# Mobile Offline Approval Skill
+# 移动端离线审批 Skill
 
-## Goal
+## 目标
 
-Implement enterprise mobile approval and edge node operations for Android Kotlin and HarmonyOS ArkTS.
+实现 Android Kotlin 与 HarmonyOS ArkTS 的企业移动审批和边缘节点运维能力。
 
-## Android Positioning
+## Android 定位
 
-Android app is not a consumer app.
-It is an enterprise security approval and edge node operation app.
+Android 应用不是普通消费者端，而是企业安全审批与边缘节点运维端。
 
-Core features:
+核心功能：
 
-1. login and token renewal
-2. high-risk Agent call approval
-3. security ticket handling
-4. risk push notification
-5. scan to bind edge node
-6. photo evidence upload
-7. location upload
-8. offline approval draft
-9. WorkManager retry upload
-10. Room local queue
-11. DataStore token storage
-12. weak network handling
+1. 登录和 token 续期
+2. 高风险 Agent 调用审批
+3. 安全工单处理
+4. 风险消息推送
+5. 扫码绑定边缘节点
+6. 拍照上传证据
+7. 定位上报
+8. 离线审批草稿
+9. WorkManager 重试补传
+10. Room 本地队列
+11. DataStore token 存储
+12. 弱网处理
 
-## Android Architecture
+## Android 架构
 
-Use:
+使用：
 
 1. MVVM
 2. Repository
 3. UseCase
 4. Retrofit
-5. OkHttp interceptor
+5. OkHttp 拦截器
 6. Coroutine
 7. Flow
 8. Room
 9. DataStore
 10. WorkManager
 
-## Android Package Structure
+## Android 包结构
 
+```txt
 app/src/main/java/.../
 ├── data
 │   ├── local
@@ -62,55 +62,56 @@ app/src/main/java/.../
 │   ├── edge
 │   └── auth
 └── core
+```
 
-## HarmonyOS Positioning
+## HarmonyOS 定位
 
-HarmonyOS app is a multi-device approval, collection, scan and service-card client.
+HarmonyOS 应用是多端审批、采集、扫码和服务卡片客户端。
 
-Core features:
+核心功能：
 
-1. login
-2. approval list
-3. approval detail
-4. risk event detail
-5. ticket processing
-6. scan to bind device
-7. file and image upload
-8. offline draft
-9. edge node status
-10. service card for pending approvals
+1. 登录
+2. 审批列表
+3. 审批详情
+4. 风险事件详情
+5. 工单处理
+6. 扫码绑定设备
+7. 文件和图片上传
+8. 离线草稿
+9. 边缘节点状态
+10. 待审批服务卡片
 
-## HarmonyOS Rules
+## HarmonyOS 规则
 
-Use:
+使用：
 
-1. ArkTS type constraints
-2. componentized UI
-3. Navigation route stack
-4. route params
-5. http wrapper
-6. token management
-7. camera permission
-8. file permission
-9. location permission
-10. phone, tablet, wearable and service card adaptation
+1. ArkTS 类型约束
+2. 组件化 UI
+3. Navigation 页面栈
+4. 路由参数
+5. http 请求封装
+6. token 管理
+7. 相机权限
+8. 文件权限
+9. 定位权限
+10. 手机、平板、穿戴和服务卡片适配
 
-## Offline Rules
+## 离线规则
 
-Offline task must include:
+离线任务必须包含：
 
-1. local id
-2. server id if exists
-3. business type
+1. localId
+2. serverId，如果存在
+3. businessType
 4. payload
-5. attachment refs
-6. retry count
+5. attachmentRefs
+6. retryCount
 7. status
-8. last error
+8. lastError
 9. createdAt
 10. updatedAt
 
-Statuses:
+状态：
 
 - DRAFT
 - PENDING_UPLOAD
@@ -118,14 +119,14 @@ Statuses:
 - UPLOADED
 - FAILED
 
-## Codex Output Requirement
+## Codex 输出要求
 
-After implementation, report:
+实现后必须汇报：
 
-1. Mobile architecture
-2. Data flow
-3. Offline queue design
-4. Token renewal design
-5. Permission handling
-6. Weak network strategy
-7. Interview explanation
+1. 移动端架构
+2. 数据流
+3. 离线队列设计
+4. token 续期设计
+5. 权限处理
+6. 弱网策略
+7. 面试讲法

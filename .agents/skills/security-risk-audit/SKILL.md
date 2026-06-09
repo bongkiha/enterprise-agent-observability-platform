@@ -1,76 +1,77 @@
 ---
 name: security-risk-audit
-description: Use when implementing enterprise security features such as IP risk control, device fingerprint, blacklist, graylist, rate limiting, degradation, sensitive data hit logs, audit logs, approval, and security tickets.
+description: 实现企业安全能力时使用，包括 IP 风控、设备指纹、黑名单、灰名单、限流、降级、敏感数据命中日志、审计日志、审批和安全工单。
 ---
 
-# Security Risk Audit Skill
+# 安全风控审计 Skill
 
-## Goal
+## 目标
 
-Build enterprise security and digital trust capabilities for AI Agent governance.
+为 AI Agent 治理平台构建企业安全与数字信任能力。
 
-## Security Features
+## 安全功能
 
-Must support:
+必须支持：
 
-1. IP risk control
-2. device fingerprint
-3. blacklist
-4. graylist
-5. rate limiting
-6. degradation
-7. sensitive data detection
-8. tool-call risk rules
-9. high-risk approval
-10. audit log
-11. security ticket workflow
+1. IP 风控
+2. 设备指纹
+3. 黑名单
+4. 灰名单
+5. 限流
+6. 降级
+7. 敏感数据检测
+8. 工具调用风险规则
+9. 高风险审批
+10. 审计日志
+11. 安全工单流转
 
-## IP Risk Rules
+## IP 风控规则
 
-Track:
+追踪：
 
-1. real client IP
-2. trusted proxy config
+1. 真实客户端 IP
+2. trusted proxy 配置
 3. user agent
-4. ASN if available
-5. ISP if available
-6. country/region if available
-7. request frequency
-8. abnormal login
-9. abnormal Agent task execution
+4. ASN，如果可用
+5. ISP，如果可用
+6. 国家 / 地区，如果可用
+7. 请求频率
+8. 异常登录
+9. 异常 Agent 任务执行
 
-Do not blindly trust X-Forwarded-For.
+不要盲目信任 X-Forwarded-For。
 
-## Device Fingerprint
+## 设备指纹
 
-Store:
+存储：
 
 1. fingerprintId
 2. tenantId
 3. userId
 4. platform
-5. device model
-6. OS version
-7. app version
-8. browser fingerprint for web
+5. deviceModel
+6. osVersion
+7. appVersion
+8. Web 浏览器指纹
 9. firstSeenAt
 10. lastSeenAt
 11. riskLevel
 
-## Blacklist and Graylist
+## 黑名单和灰名单
 
-Blacklist should block directly.
-Graylist should trigger:
+黑名单应该直接阻断。
 
-1. stronger rate limit
-2. additional approval
-3. CAPTCHA or secondary verification
-4. lower quota priority
-5. risk event logging
+灰名单应该触发：
 
-## Rate Limiting
+1. 更强限流
+2. 额外审批
+3. CAPTCHA 或二次验证
+4. 更低额度优先级
+5. 风险事件记录
 
-Limit by:
+## 限流
+
+按以下维度限流：
 
 1. tenant
 2. user
@@ -80,28 +81,28 @@ Limit by:
 6. tool
 7. API path
 
-Use Redis counters and sliding window or fixed window depending on task requirement.
+根据任务要求使用 Redis 计数器、滑动窗口或固定窗口。
 
-## Audit Log Requirements
+## 审计日志要求
 
-Audit logs must include:
+审计日志必须包含：
 
 1. operatorId
 2. tenantId
 3. action
 4. resourceType
 5. resourceId
-6. beforeSnapshot when needed
-7. afterSnapshot when needed
+6. beforeSnapshot，如果需要
+7. afterSnapshot，如果需要
 8. ip
 9. deviceFingerprint
 10. result
 11. requestId
 12. createdAt
 
-## Security Ticket Workflow
+## 安全工单流转
 
-Ticket states:
+工单状态：
 
 - OPEN
 - ASSIGNED
@@ -111,24 +112,24 @@ Ticket states:
 - ESCALATED
 - CLOSED
 
-Every ticket must have:
+每个工单必须包含：
 
-1. source risk event
-2. assignee
-3. priority
-4. status
-5. operation log
-6. attachments
-7. comments or chat conversation
+1. 来源风险事件
+2. 处理人
+3. 优先级
+4. 状态
+5. 操作日志
+6. 附件
+7. 评论或聊天会话
 
-## Codex Output Requirement
+## Codex 输出要求
 
-After implementation, report:
+实现后必须汇报：
 
-1. Security rule
-2. Data model
-3. Middleware or guard
-4. Redis key design
-5. Test cases
-6. Risk analysis
-7. Interview explanation
+1. 安全规则
+2. 数据模型
+3. 中间件或 Guard
+4. Redis key 设计
+5. 测试用例
+6. 风险分析
+7. 面试讲法

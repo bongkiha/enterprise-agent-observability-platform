@@ -1,13 +1,24 @@
 {
   "name": "enterprise-agent-observability-platform",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Enterprise AI Agent runtime observability, behavior audit and quota billing platform.",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "pnpm -r --parallel dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "test": "pnpm -r test"
   },
-  "keywords": [],
+  "keywords": [
+    "ai-agent",
+    "observability",
+    "audit",
+    "quota-billing",
+    "governance"
+  ],
   "author": "",
-  "license": "ISC",
+  "license": "UNLICENSED",
   "packageManager": "pnpm@10.33.4"
 }

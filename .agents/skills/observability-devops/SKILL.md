@@ -1,17 +1,17 @@
 ---
 name: observability-devops
-description: Use when implementing Docker Compose, Nginx reverse proxy, Prometheus metrics, Grafana dashboard, Pino logs, health checks, k6 pressure tests, database index optimization, and slow SQL troubleshooting.
+description: 实现 Docker Compose、Nginx 反向代理、Prometheus 指标、Grafana 看板、Pino 日志、健康检查、k6 压测、数据库索引优化和慢 SQL 排查时使用。
 ---
 
-# Observability DevOps Skill
+# 可观测性与部署运维 Skill
 
-## Goal
+## 目标
 
-Implement enterprise deployment, monitoring, logging, pressure testing and troubleshooting capability.
+实现企业级部署、监控、日志、压测和故障排查能力。
 
-## Required Infra
+## 必备基础设施
 
-Docker Compose must include:
+Docker Compose 必须包含：
 
 1. api-server
 2. admin-web
@@ -22,98 +22,98 @@ Docker Compose must include:
 7. Prometheus
 8. Grafana
 
-## Nginx Rules
+## Nginx 规则
 
-Nginx must support:
+Nginx 必须支持：
 
-1. frontend static hosting
-2. API reverse proxy
-3. WebSocket proxy
-4. upload size config
-5. proxy timeout config
-6. trusted proxy headers
-7. gzip or compression when appropriate
+1. 前端静态资源托管
+2. API 反向代理
+3. WebSocket 代理
+4. 上传大小配置
+5. 代理超时配置
+6. trusted proxy 请求头
+7. 必要时启用 gzip 或其他压缩能力
 
-## Prometheus Metrics
+## Prometheus 指标
 
-Collect:
+采集：
 
-1. HTTP request count
-2. HTTP latency
-3. HTTP error count
-4. auth failure count
-5. quota deduction success/failure
-6. MQ publish failure
-7. MQ consumer failure
-8. dead letter count
-9. Redis connection status
-10. PostgreSQL query latency
-11. Agent task count
-12. Agent task failure rate
-13. risk event count
-14. edge node online count
+1. HTTP 请求数量
+2. HTTP 请求延迟
+3. HTTP 错误数量
+4. 鉴权失败数量
+5. 额度扣减成功 / 失败数量
+6. MQ 发布失败数量
+7. MQ 消费失败数量
+8. 死信消息数量
+9. Redis 连接状态
+10. PostgreSQL 查询延迟
+11. Agent 任务数量
+12. Agent 任务失败率
+13. 风险事件数量
+14. 边缘节点在线数量
 
-## Grafana Dashboard
+## Grafana 看板
 
-Dashboard panels:
+看板面板：
 
 1. API QPS
-2. API p95 latency
-3. API error rate
-4. Agent task success rate
-5. quota remaining trend
-6. quota deduction failure rate
-7. RabbitMQ queue depth
-8. dead letter count
-9. Redis health
-10. PostgreSQL slow query count
-11. edge node online rate
-12. risk event trend
+2. API p95 延迟
+3. API 错误率
+4. Agent 任务成功率
+5. 剩余额度趋势
+6. 额度扣减失败率
+7. RabbitMQ 队列深度
+8. 死信消息数量
+9. Redis 健康状态
+10. PostgreSQL 慢 SQL 数量
+11. 边缘节点在线率
+12. 风险事件趋势
 
-## Pino Logging
+## Pino 日志
 
-Every important log must include:
+重要日志必须包含：
 
 1. requestId
-2. tenantId if available
-3. userId if available
+2. tenantId，如果有
+3. userId，如果有
 4. module
 5. action
 6. result
 7. latency
-8. error stack when failed
+8. 失败时的 error stack
 
-## k6 Tests
+## k6 测试
 
-Add pressure tests for:
+为以下接口添加压测：
 
-1. login
-2. Agent task create
-3. quota deduction
-4. Agent trace query
-5. billing order create
-6. approval list query
+1. 登录
+2. 创建 Agent 任务
+3. 额度扣减
+4. Agent Trace 查询
+5. 创建套餐订单
+6. 审批列表查询
 
-## Database Optimization
+## 数据库优化
 
-When creating tables:
+创建表时：
 
-1. Add indexes for query fields.
-2. Add composite indexes for tenantId + createdAt.
-3. Add indexes for status fields.
-4. Avoid unbounded queries.
-5. Add pagination.
-6. Explain slow SQL with EXPLAIN ANALYZE.
+1. 为查询字段添加索引。
+2. 为 tenantId + createdAt 添加联合索引。
+3. 为 status 字段添加索引。
+4. 避免无边界查询。
+5. 必须分页。
+6. 使用 EXPLAIN ANALYZE 分析慢 SQL。
 
-## Codex Output Requirement
+## Codex 输出要求
 
-After implementation, report:
+实现后必须汇报：
 
-1. Services added
-2. Ports
-3. Env vars
-4. Metrics exposed
-5. Dashboard panels
-6. k6 script usage
-7. Troubleshooting checklist
-8. Interview explanation
+1. 新增服务
+2. 端口
+3. 环境变量
+4. 暴露的指标
+5. Grafana 面板
+6. k6 脚本使用方式
+7. 故障排查清单
+8. 面试讲法

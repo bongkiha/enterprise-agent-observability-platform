@@ -1,18 +1,19 @@
 ---
 name: express-enterprise-api
-description: Use when implementing Express + TypeScript backend modules with TypeORM, PostgreSQL, Redis, RabbitMQ, BullMQ, JWT, refresh token, RBAC, Pino, Jest, and enterprise error handling.
+description: 实现 Express + TypeScript 后端模块时使用，包括 TypeORM、PostgreSQL、Redis、RabbitMQ、BullMQ、JWT、refresh token、RBAC、Pino、Jest 和企业级异常处理。
 ---
 
-# Express Enterprise API Skill
+# Express 企业级 API Skill
 
-## Goal
+## 目标
 
-Implement production-style Express backend modules for the AI Agent governance and quota billing platform.
+为 AI Agent 治理与调用额度计费平台实现生产级 Express 后端模块。
 
-## Module Structure
+## 模块结构
 
-Each backend module must follow:
+每个后端模块必须遵循：
 
+```txt
 src/modules/{module}
 ├── {module}.router.ts
 ├── {module}.controller.ts
@@ -23,108 +24,113 @@ src/modules/{module}
 ├── enums
 ├── guards
 └── tests
+```
 
-## Required Backend Standards
+## 后端标准
 
-1. Controllers only parse request and return response.
-2. Services contain business logic.
-3. Repositories encapsulate TypeORM queries.
-4. DTOs validate request parameters.
-5. Entities must include indexes.
-6. Use unified response format.
-7. Use global error handling.
-8. Use Pino for structured logs.
-9. Use JWT auth middleware.
-10. Use RBAC permission middleware.
-11. Use audit log middleware for important operations.
-12. Use Prometheus metrics for critical APIs.
+1. Controller 只负责解析请求和返回响应。
+2. Service 负责业务逻辑。
+3. Repository 封装 TypeORM 查询。
+4. DTO 校验请求参数。
+5. Entity 必须包含必要索引。
+6. 使用统一响应格式。
+7. 使用全局异常处理。
+8. 使用 Pino 结构化日志。
+9. 使用 JWT 鉴权中间件。
+10. 使用 RBAC 权限中间件。
+11. 重要操作必须写审计日志。
+12. 关键 API 必须暴露 Prometheus 指标。
 
-## Unified Response Shape
+## 统一响应结构
 
-Return:
+成功：
 
+```json
 {
   "code": 0,
   "message": "success",
   "data": {},
   "requestId": "string"
 }
+```
 
-Error response:
+失败：
 
+```json
 {
   "code": "AUTH_401",
   "message": "Unauthorized",
   "requestId": "string"
 }
+```
 
-## Auth Requirements
+## 鉴权要求
 
-Implement:
+实现：
 
-1. user register
-2. password login
-3. email code login
-4. SMS code login
-5. QR login session
+1. 用户注册
+2. 密码登录
+3. 邮箱验证码登录
+4. 短信验证码登录
+5. 扫码登录会话
 6. access token
 7. refresh token
-8. refresh token rotation
-9. logout
-10. token blacklist or refresh token invalidation
+8. refresh token 轮换
+9. 退出登录
+10. token 黑名单或 refresh token 失效
 
-## RBAC Requirements
+## RBAC 要求
 
-Support:
+支持：
 
-1. user
-2. role
-3. permission
-4. menu
-5. button permission
-6. API permission
-7. tenant-level isolation
+1. 用户
+2. 角色
+3. 权限
+4. 菜单
+5. 按钮权限
+6. API 权限
+7. 租户级隔离
 
-## MQ Requirements
+## MQ 要求
 
-Every RabbitMQ consumer must:
+每个 RabbitMQ 消费者必须：
 
-1. be idempotent
-2. catch and log errors
-3. support retry queue
-4. support dead letter queue
-5. expose metrics
-6. write failure reason
+1. 幂等
+2. 捕获并记录错误
+3. 支持重试队列
+4. 支持死信队列
+5. 暴露指标
+6. 记录失败原因
 
-## BullMQ Requirements
+## BullMQ 要求
 
-Use BullMQ for:
+BullMQ 用于：
 
-1. billing order timeout cancellation
-2. quota consistency reconciliation
-3. audit report generation
-4. edge node offline detection
-5. risk event delayed review
+1. 套餐订单超时取消
+2. 额度一致性校准
+3. 审计报告生成
+4. 边缘节点离线检测
+5. 风险事件延迟复核
 
-## Testing Requirements
+## 测试要求
 
-Add tests for:
+添加测试：
 
-1. state machines
-2. auth flow
-3. RBAC guard
-4. quota deduction
-5. MQ consumer idempotency
-6. API integration cases
+1. 状态机
+2. 鉴权流程
+3. RBAC Guard
+4. 额度扣减
+5. MQ 消费者幂等
+6. API 集成用例
 
-## Codex Output Requirement
+## Codex 输出要求
 
-After implementation, report:
+实现后必须汇报：
 
-1. Changed files
-2. New APIs
-3. Data model
-4. Commands to run
-5. Tests added
-6. Risks
-7. Interview explanation
+1. 修改文件
+2. 新增 API
+3. 数据模型
+4. 运行命令
+5. 新增测试
+6. 风险点
+7. 面试讲法

@@ -1,0 +1,22 @@
+{
+  "name": "@enterprise/request-sdk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit --pretty false",
+    "lint": "echo \"lint rules will be added with ESLint setup\"",
+    "test": "echo \"request-sdk tests will be added with retry and token refresh\""
+  },
+  "dependencies": {
+    "@enterprise/shared-types": "workspace:*",
+    "axios": "^1.13.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}
+

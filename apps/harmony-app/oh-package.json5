@@ -1,0 +1,9 @@
+{
+  "name": "enterprise-agent-approval-harmony",
+  "version": "1.0.0",
+  "description": "Enterprise AI Agent approval and security operation client for HarmonyOS",
+  "main": "",
+  "author": "enterprise",
+  "license": "UNLICENSED",
+  "dependencies": {}
+}

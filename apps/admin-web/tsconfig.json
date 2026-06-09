@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "@enterprise/shared-types": ["../../packages/shared-types/src"],
+      "@enterprise/request-sdk": ["../../packages/request-sdk/src"],
+      "@enterprise/auth-utils": ["../../packages/auth-utils/src"],
+      "@enterprise/trace-schema": ["../../packages/trace-schema/src"]
+    }
+  },
+  "include": ["src", "vite.config.ts"]
+}

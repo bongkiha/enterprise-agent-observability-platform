@@ -1,17 +1,17 @@
 ---
 name: agent-governance-architect
-description: Use when designing AI Agent governance, runtime observability, trace, span, tool-call audit, approval flow, risk events, edge Agent monitoring, and enterprise AI data closed-loop features.
+description: 设计 AI Agent 治理、运行时观测、Trace、Span、Tool Call 审计、审批流、风险事件、边缘 Agent 监控和企业 AI 数据闭环功能时使用。
 ---
 
-# Agent Governance Architect Skill
+# Agent 治理架构 Skill
 
-## Goal
+## 目标
 
-Design enterprise-grade AI Agent governance modules with clear business boundaries, strong auditability, and interview-ready architecture.
+设计具备清晰业务边界、强审计能力、可面试讲解的企业级 AI Agent 治理模块。
 
-## Trigger Tasks
+## 触发任务
 
-Use this skill when the task mentions:
+当任务提到以下内容时，使用本 Skill：
 
 - Agent runtime
 - Agent trace
@@ -25,24 +25,24 @@ Use this skill when the task mentions:
 - Agent observability
 - Agent behavior audit
 
-## Required Design Output
+## 必须输出的设计内容
 
-For every Agent governance module, produce:
+每个 Agent 治理模块都要输出：
 
-1. Business goal
-2. User roles
-3. Data model
-4. API list
-5. State machine if applicable
-6. MQ events if applicable
-7. WebSocket events if applicable
-8. Risk and security design
-9. Monitoring metrics
-10. Interview explanation
+1. 业务目标
+2. 用户角色
+3. 数据模型
+4. API 列表
+5. 状态机，如果适用
+6. MQ 事件，如果适用
+7. WebSocket 事件，如果适用
+8. 风险与安全设计
+9. 监控指标
+10. 面试讲法
 
-## Core Domain Model
+## 核心领域模型
 
-Recommended tables:
+推荐数据表：
 
 - agent
 - agent_version
@@ -61,9 +61,9 @@ Recommended tables:
 - edge_node
 - edge_node_metric
 
-## Agent Task State Machine
+## Agent Task 状态机
 
-Allowed states:
+允许状态：
 
 - CREATED
 - RUNNING
@@ -76,19 +76,19 @@ Allowed states:
 - REJECTED
 - CANCELLED
 
-Rules:
+规则：
 
-1. Do not update status directly.
-2. Use a state machine service.
-3. Validate transitions.
-4. Write state logs.
-5. Emit WebSocket events.
-6. Write audit logs.
-7. Emit MQ events for async processing.
+1. 不允许直接更新 status。
+2. 必须使用状态机服务。
+3. 必须校验状态流转。
+4. 必须写状态日志。
+5. 必须发送 WebSocket 事件。
+6. 必须写审计日志。
+7. 必要时发送 MQ 事件做异步处理。
 
-## Tool Call Audit Requirements
+## Tool Call 审计要求
 
-Every tool call must record:
+每次工具调用必须记录：
 
 1. tenantId
 2. agentId
@@ -104,37 +104,37 @@ Every tool call must record:
 12. operatorId
 13. createdAt
 
-Do not store raw secrets or sensitive raw data unless explicitly required and encrypted.
+除非明确要求并且已加密，否则不要存储原始密钥或敏感原文数据。
 
-## Risk Approval Rules
+## 风险审批规则
 
-High-risk tool calls must enter approval when:
+以下情况高风险工具调用必须进入审批：
 
-1. tool risk level is HIGH
-2. sensitive data is detected
-3. tenant quota abnormality occurs
-4. IP or device fingerprint is suspicious
-5. user role does not have direct execution permission
+1. 工具风险等级为 HIGH
+2. 检测到敏感数据
+3. 租户额度出现异常
+4. IP 或设备指纹可疑
+5. 用户角色没有直接执行权限
 
-## Data Closed Loop
+## 数据闭环
 
-Every Agent execution should feed governance:
+每次 Agent 执行都应该进入治理闭环：
 
-1. Trace data goes to observability.
-2. Tool call data goes to audit.
-3. Risk events go to approval.
-4. Rejected events improve risk rules.
-5. Failed traces create engineering tickets.
-6. Quota ledger goes to billing analysis.
-7. Edge node metrics go to operations dashboard.
+1. Trace 数据进入运行时观测。
+2. Tool Call 数据进入审计中心。
+3. 风险事件进入审批流。
+4. 被拒绝事件反向优化风险规则。
+5. 失败 Trace 创建工程工单。
+6. 额度流水进入计费分析。
+7. 边缘节点指标进入运维看板。
 
-## Codex Output Requirement
+## Codex 输出要求
 
-When implementing, include:
+实现时必须包含：
 
-1. Changed files
-2. Main business flow
-3. API examples
-4. State transition explanation
-5. Test cases
-6. Interview explanation
+1. 修改文件
+2. 主业务流程
+3. API 示例
+4. 状态流转说明
+5. 测试用例
+6. 面试讲法

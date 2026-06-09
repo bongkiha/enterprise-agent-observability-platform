@@ -1,0 +1,8 @@
+{
+  "string": [
+    { "name": "app_name", "value": "Agent Approval" },
+    { "name": "module_desc", "value": "Enterprise approval module" },
+    { "name": "entry_desc", "value": "Approval entry ability" },
+    { "name": "approval_card_desc", "value": "Pending approval service card" }
+  ]
+}

@@ -1,0 +1,7 @@
+export enum EdgeNodeStatus {
+  REGISTERED = "REGISTERED",
+  BOUND = "BOUND",
+  ONLINE = "ONLINE",
+  OFFLINE = "OFFLINE",
+  DISABLED = "DISABLED"
+}
